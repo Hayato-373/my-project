@@ -1,27 +1,25 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>Geektwitter</title>
+    <title><%= content_for(:title) || "Journey" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
-    <%= stylesheet_link_tag 'application', media: 'all', 'data-turbolinks-track': 'reload' %>
-    <%#= javascript_pack_tag 'application', 'data-turbolinks-track': 'reload' %>
+    <script src="https://kit.fontawesome.com/c514b44d7c.js" crossorigin="anonymous"></script>
+
+    <%= yield :head %>
+
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
   </head>
 
   <body>
-    <header>
-      <h1>GeekTwitter</h1>
-      <div class="header-list">
-      <ul>
-        <li><%= link_to "ホーム", tweets_path %></li>
-        <li><%= link_to "新規投稿",new_tweet_path %></li>
-      </ul>
-      </div>
-    </header>
-    <main>
-      <%= yield %>
-    </main>
+    <%= yield %>
   </body>
 </html>
