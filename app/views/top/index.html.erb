@@ -1,4 +1,3 @@
-<h1>journey</h1>
 <%= link_to "ログイン", tweets_path %>
 <%= link_to "新規登録", new_user_registration_path %>
 <h3>Tweet一覧</h3>
@@ -7,7 +6,6 @@
    <%= text_field_tag :search %>
    <%= submit_tag '検索する'  %>
 <% end %>
-<%= link_to "新規投稿へ", new_tweet_path %>
 <div class="tweets-container">
   <% @tweets.each do |t| %>
     <div class="tweet">
@@ -37,5 +35,5 @@
   <% end %>
   
 </div>
-
+<%= link_to "新規投稿へ", new_tweet_path %>
 <%= link_to "地図一覧", tweets_post_path %>
