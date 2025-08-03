@@ -48,3 +48,14 @@ header li {
   list-style: none;
   margin-right: 40px;
 }
+footer {
+  color: white;
+  height: 30px;
+  background-color: #000;
+  bottom: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  position: fixed;
+  justify-content: flex-end;
+}
