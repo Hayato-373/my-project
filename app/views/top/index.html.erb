@@ -1,0 +1,40 @@
+<h1>journey</h1>
+<%= link_to "ログイン", tweets_path %>
+<%= link_to "新規登録", new_user_registration_path %>
+<h3>Tweet一覧</h3>
+<h3>検索</h3>
+ <%= form_tag({controller:"tweets",action:"index"}, method: :get) do %>
+   <%= text_field_tag :search %>
+   <%= submit_tag '検索する'  %>
+<% end %>
+<div class="tweets-container">
+  <% @tweets.each do |t| %>
+    <div class="tweet">
+      <%= t.user.email %>
+      <%= t.title %>
+      <%= t.body %>
+        <% if t.image.attached? %>
+            <%= image_tag t.image, width: "300"%>
+        <% end %>
+      <% if user_signed_in? %>
+      <% if current_user.already_liked?(t) %>
+        <%= link_to tweet_like_path(id: t.id, tweet_id: t.id), data: { turbo_method: :delete } do %>
+            <i class="fas fa-heart"></i><%= t.likes.count %>
+        <% end %>
+      <% else %>
+        <%= button_to tweet_likes_path(id: t.id, tweet_id: t.id), data: { turbo_method: :post }  do %>
+            <i class="far fa-heart"></i><%= t.likes.count %>
+        <% end %>
+      <% end %>
+<% else %>
+    <i class="far fa-heart"></i><%= t.likes.count %>
+<% end %>
+      <%= link_to "詳細へ", tweet_path(t.id) %>
+      <%= link_to "編集する", edit_tweet_path(t.id) %>
+      <%= button_to "削除する", tweet_path(t.id), method: :delete %>
+    </div>
+  <% end %>
+  
+</div>
+
+<%= link_to "地図一覧", tweets_post_path %>

@@ -1,0 +1,75 @@
+<h1>投稿</h1>
+<%= form_for @tweet do |f| %>
+  <div class="field">
+    <%= f.label :title %>
+    <%= f.text_field :title, :size => "50" %>
+  </div>
+
+  <div class="field">
+    <%= f.label :body %>
+    <%= f.text_field :body, :size => "50" %>
+  </div>
+
+  <div class="field">
+    <%= f.label :image %>
+    <%= f.file_field :image %>
+  </div>
+
+  <div class="actions">
+    <%= f.hidden_field :lat, id: :lat %>
+    <%= f.hidden_field :lng, id: :lng %>
+  </div>
+  
+  <h2>Map</h2>
+
+  <p>マーカーをドラック＆ドロップで位置の調整ができます。<p>
+  <div id='map'></div>
+
+  <style>
+  #map {
+    height: 600px;
+    width: 600px;
+  }
+  </style>
+
+  <script>
+  function initMap(){
+  geocoder = new google.maps.Geocoder();
+
+  map = new google.maps.Map(document.getElementById('map'), {
+    center:  {lat: 35.6803997, lng:139.7690174}, // デフォルトは東京
+    zoom: 15,
+  });
+
+  // 既に緯度経度が入力されていたらピンを立てる
+  const latValue = parseFloat(document.getElementById('lat').value);
+  const lngValue = parseFloat(document.getElementById('lng').value);
+
+  if (!isNaN(latValue) && !isNaN(lngValue)) {
+    const location = { lat: latValue, lng: lngValue };
+
+    marker = new google.maps.Marker({
+      position: location,
+      map: map,
+      draggable: true
+    });
+
+    map.setCenter(location);
+
+    // ドラッグ終了時の処理
+    google.maps.event.addListener(marker, 'dragend', function(ev){
+      document.getElementById('lat').value = ev.latLng.lat();
+      document.getElementById('lng').value = ev.latLng.lng();
+    });
+
+    // 検索でも marker を上書きできるようにする
+    markerPlaced = true;
+  }
+}
+  </script>
+  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCNxyNl2tdU8eHtUKwc8_rkJmvcEatHphA&callback=initMap" async defer></script>
+
+  <%= f.submit "編集する" %>
+<% end %>
+
+<%= link_to "Tweet一覧に戻る", tweets_path %>
