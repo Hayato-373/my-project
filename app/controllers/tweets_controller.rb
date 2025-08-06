@@ -1,7 +1,7 @@
 class TweetsController < ApplicationController
   before_action :authenticate_user!
   def index
-    @tweets = Tweet.all
+    @tweets = Tweet.all.order(created_at: :desc)
     search = params[:search]
     @tweets = @tweets.joins(:user).where("body LIKE ? OR title LIKE ? OR email LIKE ?", "%#{search}%", "%#{search}%", "%#{search}%") if search.present?
   end
