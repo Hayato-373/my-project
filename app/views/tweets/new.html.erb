@@ -1,5 +1,5 @@
 <h1>journey</h1>
-<h3>新規Tweet</h3>
+<h3>新規投稿</h3>
 
 <%= form_with(model: @tweet, local: true) do |f| %>
 
@@ -98,4 +98,4 @@
   <%= f.submit "投稿する" %>
 <% end %>
 
-<%= link_to "投稿一覧に戻る", tweets_path %>
+<%= link_to "投稿に戻る", tweets_path %>

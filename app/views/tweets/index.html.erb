@@ -1,7 +1,7 @@
 <%= stylesheet_link_tag 'tweets_index', :media => "all" %>
 <div class= "a">
 
-  <h1>投稿一覧</h1>
+  <h1>投稿</h1>
 
   <div class="b">
     <h3>検索</h3>
@@ -11,7 +11,7 @@
     <% end %>
   </div>
 
-  <div class="tweets-container">
+  <div class="c">
     <% @tweets.each do |t| %>
       <div class="tweet">
         <%= t.user.email %>
@@ -26,7 +26,7 @@
               <i class="fas fa-heart"></i><%= t.likes.count %>
           <% end %>
         <% else %>
-          <%= button_to tweet_likes_path(id: t.id, tweet_id: t.id), data: { turbo_method: :post }  do %>
+          <%= link_to tweet_likes_path(id: t.id, tweet_id: t.id), data: { turbo_method: :post }  do %>
               <i class="far fa-heart"></i><%= t.likes.count %>
           <% end %>
         <% end %>
@@ -46,5 +46,5 @@
   <%= link_to "地図一覧", tweets_post_path %>
 
   <%= button_to 'ログアウト', destroy_user_session_path, method: :delete %>
-  
+
 </div>

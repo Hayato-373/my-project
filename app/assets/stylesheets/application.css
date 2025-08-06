@@ -22,7 +22,7 @@ body {
     Meiryo, "MS Ｐゴシック", sans-serif;
 }
 header {
-  background-color: #ffffff;
+  background-color: #ebe58c;
   height: 80px;
   font-weight: bold;
   display: flex;
@@ -47,4 +47,15 @@ header ul {
 header li {
   list-style: none;
   margin-right: 40px;
+}
+footer {
+  color: #1d2345;
+  height: 30px;
+  background-color: #ebe58c;
+  bottom: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
 }
