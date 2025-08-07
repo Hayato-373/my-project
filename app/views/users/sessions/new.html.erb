@@ -1,25 +1,29 @@
 <%= stylesheet_link_tag 'users_sessions_new', :media => "all" %>
 <div class="blank1">
   <div class="blank2">
-    <h2>ログイン</h2>
-    <p>※登録したメールアドレスとパスワードを入力してください。</p>
+    <div class="blank3">
+      <h2>LOGIN</h2>
+    </div>
+    <div class="blank4">
+      <p>※登録したメールアドレスとパスワードを入力してください。</p>
+    </div>
     <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
     <div class="field">
-      <%= f.label :メール %><br />
+      <%= f.label :MAIL %><br />
       <%= f.email_field :email, autofocus: true, autocomplete: "email" %>
     </div>
     <div class="field">
-      <%= f.label :パスワード %><br />
+      <%= f.label :PASSWORD %><br />
       <%= f.password_field :password, autocomplete: "current-password" %>
     </div>
     <% if devise_mapping.rememberable? %>
       <div class="field">
-        <%= f.check_box :remember_me %>
-        <%= f.label :パスワードを保存 %>
+          <%= f.check_box :remember_me %>
+          <%= f.label :SAVE %>
       </div>
     <% end %>
     <div class="actions">
-    <%= f.submit "ログイン" %>
+    <%= f.submit "LOGIN" %>
     </div>
     <% end %>
     <%= render "users/shared/links" %>

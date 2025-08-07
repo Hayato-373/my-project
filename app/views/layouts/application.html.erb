@@ -17,6 +17,9 @@
     <link rel="apple-touch-icon" href="/icon.png">
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans&display=swap" rel="stylesheet">
   </head>
 
   <body>
@@ -24,9 +27,9 @@
       <h1>journey</h1>
       <div class="header-list">
         <ul>
-          <li><%= link_to "ホーム", tweets_path %></li>
-          <li><%= link_to "新規投稿", new_tweet_path %></li>
-          <li><%= link_to "地図一覧", tweets_post_path %></li>
+          <li><%= link_to "HOME", tweets_path %></li>
+          <li><%= link_to "NEW", new_tweet_path %></li>
+          <li><%= link_to "MAP", tweets_post_path %></li>
         </ul>
       </div>
     </header>

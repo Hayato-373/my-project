@@ -8,18 +8,30 @@ align-items: center;
 .blank2{
 text-align: center;
 width: 50%;
-color: white;
-background: #545f9c;
+color: #1d2345;
+background: #f5e98e;
 border-radius: 10px;
 margin: 20px 5px;
 padding: 20px 40px;
 } 
 
+.blank3{
+padding: 5px;
+} 
+
+.blank4{
+padding: 5px;
+} 
+
 /* ここから下は、こだわりポイント！
 どこの aタグなのかわからんから、.class名スペースaとする */
 .blank2 a{
-color:#ffffff;
+color:#1d2345;
 }
+.field {
+    padding: 10px;
+}
+
 .field label {
 font-weight: 100;
 font-size: 15px;
@@ -33,7 +45,7 @@ width: 200px;
 height: 30px;
 background: #ffffff;
 border-radius: 10px;
-border: 1px #060339 solid;
+border: 1px #1d2345 solid;
 }
 .field input[type="email"]:hover {
 cursor: pointer;
@@ -45,19 +57,28 @@ width: 200px;
 height: 30px;
 background: #ffffff;
 border-radius: 10px;
-border: 1px #060339 solid;
+border: 1px #1d2345 solid;
 }
 .field input[type="password"]:hover {
 cursor: pointer;
 background: linear-gradient(to bottom,#7f8183);
 }
+
+.re {
+    padding-top: -20px;
+}
+
+.actions {
+    padding: 10px;
+}
+
 .actions input[type="submit"] {
 border-style: none;
 width: 150px;
 height: 30px;
 background: #ffffff;
 border-radius: 10px;
-border: 1px #060339 solid;
+border: 1px #1d2345 solid;
 }
 .actions input[type="submit"]:hover {
 cursor: pointer;

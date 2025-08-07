@@ -18,20 +18,26 @@
   margin: 0;
 }
 body {
-  font-family: "Hiragino Kaku Gothic Pro", "ヒラギノ角ゴ Pro W3", "メイリオ",
-    Meiryo, "MS Ｐゴシック", sans-serif;
+  font-family: 'Josefin Sans', sans-serif;
 }
 header {
-  background-color: #ebe58c;
+  position: fixed;
+  background-color: rgba(255,255,255,0.8);
   height: 80px;
   font-weight: bold;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  z-index: 1000;
+  width: 100%;
+  opacity: 1;
 }
 header a {
   color: #1d2345; 
   text-decoration: none; 
+}
+header a:hover {
+  text-decoration: underline;
 }
 header h1 {
   color: #1d2345;
@@ -48,11 +54,14 @@ header li {
   list-style: none;
   margin-right: 40px;
 }
+main {
+  flex: 1;
+  padding-top: 90px;  /* headerの高さ */
+}
 footer {
   color: #1d2345;
   height: 30px;
-  background-color: #ebe58c;
-  bottom: 0;
+  background-color: #fff;
   width: 100%;
   display: flex;
   align-items: center;

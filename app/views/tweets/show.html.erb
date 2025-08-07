@@ -1,17 +1,16 @@
-<h1>詳細</h1>
 <div class="tweet">
   <p><%= @tweet.title %></p>
   <p><%= @tweet.body %></p>
   <% if @tweet.image.attached? %>
-      <%= image_tag @tweet.image%>
+      <%= image_tag @tweet.image, width: "30%"%>
   <% end %>
   <% if user_signed_in? %>
      <% if current_user.already_liked?(@tweet) %>
-        <%= button_to tweet_like_path(id: @tweet.id, tweet_id: @tweet.id), data: { turbo_method: :delete } do %>
+        <%= link_to tweet_like_path(id: @tweet.id, tweet_id: @tweet.id), data: { turbo_method: :delete } do %>
             <i class="fas fa-heart"></i><%= @tweet.likes.count %>
         <% end %>
      <% else %>
-        <%= button_to tweet_likes_path(id: @tweet.id, tweet_id: @tweet.id), data: { turbo_method: :post }  do %>
+        <%= link_to tweet_likes_path(id: @tweet.id, tweet_id: @tweet.id), data: { turbo_method: :post }  do %>
             <i class="far fa-heart"></i><%= @tweet.likes.count %>
         <% end %>
      <% end %>
@@ -79,15 +78,15 @@
 <% end %>
 
 
-<%= link_to "編集する", edit_tweet_path(@tweet.id) %>
+<%= link_to "EDIT", edit_tweet_path(@tweet.id) %>
 
-<h2>いいねしたユーザー</h2>
+<h2>Liked by</h2>
 <% @tweet.liked_users.each do |user| %>
   <li><%= user.email %></li>
 <% end %>
 
 <div class="comment-wrapper">
-  <p>コメント一覧</p>
+  <p>コメント</p>
   <% @comments.each do |c| %>
     <div>
       <%= c.user.email unless c.user.blank? %>
@@ -107,4 +106,4 @@
   <% end %>
 </div>
 
-<%= link_to "投稿に戻る", tweets_path %>
+<%= link_to "HOME", tweets_path %>
