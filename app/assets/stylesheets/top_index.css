@@ -1,97 +1,93 @@
 .sign {
-  position: fixed;
-  bottom: 120px;
-  right: 20px;
-  background-color: #1d2345; /* 青 */
-  color: white;
-  padding: 24px 28px;
-  border-radius: 50px;
-  text-decoration: none;
-  font-weight: bold;
-  box-shadow: 0 4px 8px #fff;
-  z-index: 9999;
-  transition: background-color 0.3s ease;
+    position: fixed;
+    bottom: 120px;
+    right: 20px;
+    background-color: #1d2345; /* 青 */
+    color: white;
+    padding: 24px 28px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 4px 8px #fff;
+    z-index: 9999;
+    transition: background-color 0.3s ease;
+    cursor: pointer;
 }
 
 .sign:hover {
-  background-color: #fff; /* ホバー時の濃い青 */
+    background-color: #fff; /* ホバー時の濃い青 */
 }
 
 .sign a {
-  color: #ffffff;        /* 通常時 */
-  text-decoration: none; /* 下線消したい場合 */
+    color: #ffffff;        /* 通常時 */
+    text-decoration: none; /* 下線消したい場合 */
 }
 
 .sign a:hover {
-  color: #1d2345;         /* ホバー時 */
-  text-decoration: underline;
+    color: #1d2345;         /* ホバー時 */
+    text-decoration: underline;
 }
 
 .new {
-  display: flex;
-  justify-content: flex-end;
-}
-
-.new {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  background-color: #1d2345;
-  color: white;
-  padding: 24px 28px;
-  border: none;
-  border-radius: 30px;
-  font-size: 16px;
-  font-weight: bold;
-  text-decoration: none;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
-  transition: background-color 0.3s;
-  cursor: pointer;
-  z-index: 1000;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #1d2345;
+    color: white;
+    padding: 24px 28px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    transition: background-color 0.3s;
+    cursor: pointer;
+    z-index: 1000;
 }
 
 .new:hover {
-  background-color: #fff;
+    background-color: #fff;
 }
 
 .new a {
-  color: #ffffff;        /* 通常時 */
-  text-decoration: none; /* 下線消したい場合 */
+    color: #ffffff;        /* 通常時 */
+    text-decoration: none; /* 下線消したい場合 */
 }
 
 .new a:hover {
-  color: #1d2345;         /* ホバー時 */
-  text-decoration: underline;
+    color: #1d2345;         /* ホバー時 */
+    text-decoration: underline;
 }
 
 .in {
-  position: fixed;
-  bottom: 220px;
-  right: 20px;
-  background-color: #1d2345;
-  color: white;
-  padding: 24px 28px;
-  border: none;
-  border-radius: 30px;
-  font-size: 16px;
-  font-weight: bold;
-  text-decoration: none;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
-  transition: background-color 0.3s;
-  cursor: pointer;
-  z-index: 1000;
+    position: fixed;
+    bottom: 220px;
+    right: 20px;
+    background-color: #1d2345;
+    color: white;
+    padding: 24px 28px;
+    border: none;
+    -radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    transition: background-color 0.3s;
+    cursor: pointer;
+    z-index: 1000;
 }
 
 .in:hover {
-  background-color: #fff;
+    background-color: #fff;
 }
 
 .in a {
-  color: #ffffff;        /* 通常時 */
-  text-decoration: none; /* 下線消したい場合 */
+    color: #ffffff;        /* 通常時 */
+    text-decoration: none; /* 下線消したい場合 */
 }
 
 .in a:hover {
-  color: #1d2345;         /* ホバー時 */
-  text-decoration: underline;
+    color: #1d2345;         /* ホバー時 */
+    text-decoration: underline;
 }
