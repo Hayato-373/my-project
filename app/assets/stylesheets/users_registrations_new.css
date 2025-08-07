@@ -1,0 +1,76 @@
+/* 親要素と小要素の関係をまず考える！、
+小要素のblank2は、中央揃えにして、大きさは全体の半分の長さかな〜みたいな感じ！ */
+.blank1{
+display: flex;
+justify-content: center;
+align-items: center;
+padding: 10px;
+} 
+.blank2{
+text-align: center;
+width: 50%;
+color: #1d2345;
+background: #f5e98e;
+border-radius: 10px;
+margin: 20px 5px;
+padding: 20px 40px;
+} 
+
+/* ここから下は、こだわりポイント！
+どこの aタグなのかわからんから、.class名スペースaとする */
+.blank2 a{
+color:#1d2345;
+}
+
+.fields {
+    padding: 10px;
+}
+
+.fields label {
+font-weight: 100;
+font-size: 15px;
+}
+/* 場合に応じて入力する場所の大きさ変えたいよね！その場合は、.class名スペースinputで差別化する！
+passwardの枠だけでかくしたかったらどうしたらいいかな？？ */
+/* input要素は入力フォームについて変更を加えたい時に使うよ！ */
+.fields input[type="email"] {
+border-style: none;
+width: 200px;
+height: 30px;
+background: #ffffff;
+border-radius: 10px;
+border: 1px #1d2345 solid;
+}
+.fields input[type="email"]:hover {
+cursor: pointer;
+background: linear-gradient(to bottom,#7f8183);
+}
+.fields input[type="password"] {
+border-style: none;
+width: 200px;
+height: 30px;
+background: #ffffff;
+border-radius: 10px;
+border: 1px #1d2345 solid;
+}
+.fields input[type="password"]:hover {
+cursor: pointer;
+background: linear-gradient(to bottom,#7f8183);
+}
+
+.action {
+    padding: 10px;
+}
+
+.action input[type="submit"] {
+border-style: none;
+width: 150px;
+height: 30px;
+background: #ffffff;
+border-radius: 10px;
+border: 1px #1d2345 solid;
+}
+.action input[type="submit"]:hover {
+cursor: pointer;
+background: linear-gradient(to bottom,#7f8183);
+}

@@ -112,7 +112,7 @@
 }
 
 .b:hover {
-  box-shadow: 0 1px 6px rgb(32 33 36 / 40%);
+  box-shadow: 0 1px 6px rgb(32, 33, 36, 0.4);
   transform: scale(1.02);
 }
 
