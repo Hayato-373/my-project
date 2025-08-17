@@ -6,7 +6,7 @@
   justify-content: center;
   align-items: center;
   border-radius: 50px;
-  background: linear-gradient(135deg, #f5e98e);
+  background: linear-gradient(135deg, #ffea49 0%, #fff 60%);
   text-align: center;
   padding: 0 20px;
 }

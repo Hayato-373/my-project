@@ -37,10 +37,10 @@
         </div>
         <p>マーカーをドラック＆ドロップで位置の調整ができます。<p>
         <div class="go">
-          <div id='map'></div>
+          <div id='new-map'></div>
 
           <style>
-          #map {
+          #new-map {
             height: 400px;
             width: 400px;
           }
@@ -52,10 +52,10 @@
           let marker
           let geocoder
           let aft
-          function initMap(){
+          function initNewMap(){
             geocoder = new google.maps.Geocoder()
 
-            map = new google.maps.Map(document.getElementById('map'), {
+            map = new google.maps.Map(document.getElementById('new-map'), {
               center:  {lat: 35.6803997, lng:139.7690174},  //東京
               zoom: 15,
             
@@ -101,7 +101,7 @@
 
           </script>
 
-          <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCNxyNl2tdU8eHtUKwc8_rkJmvcEatHphA&callback=initMap" async defer></script>
+          <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCNxyNl2tdU8eHtUKwc8_rkJmvcEatHphA&callback=initNewMap" async defer></script>
         </div>
       </div>
     </div>
