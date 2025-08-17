@@ -23,6 +23,11 @@
 <div class="new">
   <%= link_to "NEW", new_tweet_path %>
 </div>
+<div class="mp">
+  <%= link_to tweets_post_path do %>
+    <i class="fas fa-map-marker-alt"></i> MAP
+  <% end %>
+</div>
 <div class="c">
     <% @tweets.each do |t| %>
       <div class="tweet">

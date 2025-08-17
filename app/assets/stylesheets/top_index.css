@@ -62,7 +62,7 @@
 
 .sign {
     position: fixed;
-    bottom: 120px;
+    bottom: 220px;
     right: 20px;
     background-color: #1d2345; /* 青 */
     color: white;
@@ -124,7 +124,7 @@
 
 .in {
     position: fixed;
-    bottom: 220px;
+    bottom: 320px;
     right: 20px;
     background-color: #1d2345;
     color: white;
@@ -150,6 +150,38 @@
 }
 
 .in a:hover {
+    color: #1d2345;         /* ホバー時 */
+    text-decoration: underline;
+}
+
+.mp {
+    position: fixed;
+    bottom: 120px;
+    right: 20px;
+    background-color: #1d2345;
+    color: white;
+    padding: 24px 28px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    transition: background-color 0.3s;
+    cursor: pointer;
+    z-index: 1000;
+}
+
+.mp:hover {
+    background-color: #fff;
+}
+
+.mp a {
+    color: #ffffff;        /* 通常時 */
+    text-decoration: none; /* 下線消したい場合 */
+}
+
+.mp a:hover {
     color: #1d2345;         /* ホバー時 */
     text-decoration: underline;
 }
