@@ -3,8 +3,8 @@
 
   <div class = "fixed">
     <%= link_to new_tweet_path do %>
-  <i class="fas fa-location-dot"></i> NEW
-<% end %>
+      <i class="fas fa-plus"></i> NEW
+    <% end %>
   </div>
 
   <div class="log">
@@ -58,11 +58,9 @@
           <% end %>
 
         </div>
-        <% if user_signed_in? && current_user == t.user %>
-          <div class="g">
+        <div class="g">
               <%= link_to "Delete", tweet_path(t.id), data: { turbo_method: :delete } %>
           </div>
-        <% end %>
       </div>
     <% end %>
   </div>
