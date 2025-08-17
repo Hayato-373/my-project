@@ -1,98 +1,117 @@
+<%= stylesheet_link_tag 'tweets_new', :media => "all" %>
+
+<h1>NEW</h1>
+
 <%= form_with(model: @tweet, local: true) do |f| %>
 
-  <div class="field">
-    <%= f.label :title %>
-    <%= f.text_field :title, :size => "50" %>
-  </div>
+  <div class="ne">
+    <div class="n">
+      <div class="tw">
+        <div class="fi">
+          <%= f.label :title %><br>
+          <%= f.text_area :title, :size => "50" %>
+        </div>
 
-  <div class="field">
-    <%= f.label :body %>
-    <%= f.text_field :body, :size => "50" %>
-  </div>
+        <div class="fie">
+          <%= f.label :body %><br>
+          <%= f.text_area :body, :size => "50" %>
+        </div>
 
-  <div class="field">
-    <%= f.label :image %>
-    <%= f.file_field :image %>
-  </div>
-  
-  <div class="actions">
-    <%= f.hidden_field :lat, id: :lat %>
-    <%= f.hidden_field :lng, id: :lng %>
-  </div>
-  
-  <h2>Map</h2>
+        <div class="field">
+          <%= f.label :image, style: "font-size: 180%", class: "im" %><br>
+          <%= f.file_field :image, class: "ima" %>
+        </div>
+        
+        <div class="actions">
+          <%= f.hidden_field :lat, id: :lat %>
+          <%= f.hidden_field :lng, id: :lng %>
+        </div>
+      </div>
+      
+      <h2>Map</h2>
 
-  <input id="address" type="textbox">
-  <input type="button" value="検索" onclick="codeAddress()">
-  <p>マーカーをドラック＆ドロップで位置の調整ができます。<p>
-  <div id='map'></div>
+      <div class="map">
+        <div class="su">
+          <input id="address" type="textbox" placeholder="検索ボタンを押してください">
+          <input type="button" value="検索" onclick="codeAddress()">
+        </div>
+        <p>マーカーをドラック＆ドロップで位置の調整ができます。<p>
+        <div class="go">
+          <div id='map'></div>
 
-  <style>
-  #map {
-    height: 600px;
-    width: 600px;
-  }
-  </style>
+          <style>
+          #map {
+            height: 400px;
+            width: 400px;
+          }
+          </style>
 
-  <script>
-  //初期マップの設定
-  let map
-  let marker
-  let geocoder
-  let aft
-  function initMap(){
-    geocoder = new google.maps.Geocoder()
+          <script>
+          //初期マップの設定
+          let map
+          let marker
+          let geocoder
+          let aft
+          function initMap(){
+            geocoder = new google.maps.Geocoder()
 
-    map = new google.maps.Map(document.getElementById('map'), {
-     center:  {lat: 35.6803997, lng:139.7690174},  //東京
-      zoom: 15,
-    
-    });
-  }
-
-  //検索後のマップ作成
-  function codeAddress(){
-  let inputAddress = document.getElementById('address').value;
-    geocoder.geocode( { 'address': inputAddress}, function(results, status) {
-      if (status == 'OK') {
-          //マーカーが複数できないようにする
-          if (aft == true){
-              marker.setMap(null);
+            map = new google.maps.Map(document.getElementById('map'), {
+              center:  {lat: 35.6803997, lng:139.7690174},  //東京
+              zoom: 15,
+            
+            });
           }
 
-          //新しくマーカーを作成する
-          map.setCenter(results[0].geometry.location);
-              marker = new google.maps.Marker({
-              map: map,
-              position: results[0].geometry.location,
-              draggable: true	// ドラッグ可能にする
-          });
+          //検索後のマップ作成
+          function codeAddress(){
+          let inputAddress = document.getElementById('address').value;
+            geocoder.geocode( { 'address': inputAddress}, function(results, status) {
+              if (status == 'OK') {
+                  //マーカーが複数できないようにする
+                  if (aft == true){
+                      marker.setMap(null);
+                  }
 
-          //二度目以降か判断
-          aft = true
+                  //新しくマーカーを作成する
+                  map.setCenter(results[0].geometry.location);
+                      marker = new google.maps.Marker({
+                      map: map,
+                      position: results[0].geometry.location,
+                      draggable: true	// ドラッグ可能にする
+                  });
 
-          //検索した時に緯度経度を入力する
-          document.getElementById('lat').value = results[0].geometry.location.lat();
-          document.getElementById('lng').value = results[0].geometry.location.lng();
+                  //二度目以降か判断
+                  aft = true
 
-          // マーカーのドロップ（ドラッグ終了）時のイベント
-          google.maps.event.addListener( marker, 'dragend', function(ev){
-              // イベントの引数evの、プロパティ.latLngが緯度経度
-              document.getElementById('lat').value = ev.latLng.lat();
-              document.getElementById('lng').value = ev.latLng.lng();
-          });
-      } else {
-        alert('該当する結果がありませんでした：' + status);
-      }
-    });   
-  }
+                  //検索した時に緯度経度を入力する
+                  document.getElementById('lat').value = results[0].geometry.location.lat();
+                  document.getElementById('lng').value = results[0].geometry.location.lng();
 
-  </script>
+                  // マーカーのドロップ（ドラッグ終了）時のイベント
+                  google.maps.event.addListener( marker, 'dragend', function(ev){
+                      // イベントの引数evの、プロパティ.latLngが緯度経度
+                      document.getElementById('lat').value = ev.latLng.lat();
+                      document.getElementById('lng').value = ev.latLng.lng();
+                  });
+              } else {
+                alert('該当する結果がありませんでした：' + status);
+              }
+            });   
+          }
 
-  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCNxyNl2tdU8eHtUKwc8_rkJmvcEatHphA&callback=initMap" async defer></script>
+          </script>
 
+          <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCNxyNl2tdU8eHtUKwc8_rkJmvcEatHphA&callback=initMap" async defer></script>
+        </div>
+      </div>
+    </div>
+  </div>
   
-  <%= f.submit "投稿する" %>
+  <div class="sub">
+    <%= f.submit "投稿する", class: "mit", onclick: "return confirm('本当に投稿してよろしいですか？')" %>
+  </div>
 <% end %>
 
-<%= link_to "投稿に戻る", tweets_path %>
+<div class="return">
+  <%= link_to "HOME", tweets_path %>
+</div>

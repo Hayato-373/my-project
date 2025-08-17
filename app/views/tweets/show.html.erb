@@ -1,109 +1,129 @@
-<div class="tweet">
-  <p><%= @tweet.title %></p>
-  <p><%= @tweet.body %></p>
-  <% if @tweet.image.attached? %>
-      <%= image_tag @tweet.image, width: "30%"%>
-  <% end %>
-  <% if user_signed_in? %>
-     <% if current_user.already_liked?(@tweet) %>
-        <%= link_to tweet_like_path(id: @tweet.id, tweet_id: @tweet.id), data: { turbo_method: :delete } do %>
-            <i class="fas fa-heart"></i><%= @tweet.likes.count %>
-        <% end %>
-     <% else %>
-        <%= link_to tweet_likes_path(id: @tweet.id, tweet_id: @tweet.id), data: { turbo_method: :post }  do %>
-            <i class="far fa-heart"></i><%= @tweet.likes.count %>
-        <% end %>
-     <% end %>
-  <% else %>
-    <i class="far fa-heart"></i><%= @tweet.likes.count %>
-  <% end %>
+<%= stylesheet_link_tag 'tweets_show', :media => "all" %>
+
+<div class="home">
+    <%= link_to "HOME", tweets_path %>
 </div>
 
-<%= form_for @tweet do |f| %>
-  <%= f.hidden_field :lat, id: :lat %>
-  <%= f.hidden_field :lng, id: :lng %>
+<div class="fixed">
+  <%= link_to "TO EDIT", edit_tweet_path(@tweet.id) %>
+</div>
 
-  <div class="actions">
-    
-  </div>
-  
-  <h2>Map</h2>
-
-  <div id='map'></div>
-
-  <style>
-  #map {
-    height: 300px;
-    width: 600px;
-  }
-  </style>
-
-<script>
-  function initMap(){
-  geocoder = new google.maps.Geocoder();
-
-  map = new google.maps.Map(document.getElementById('map'), {
-    center:  {lat: 35.6803997, lng:139.7690174}, // デフォルトは東京
-    zoom: 15,
-  });
-
-  // 既に緯度経度が入力されていたらピンを立てる
-  const latValue = parseFloat(document.getElementById('lat').value);
-  const lngValue = parseFloat(document.getElementById('lng').value);
-
-  if (!isNaN(latValue) && !isNaN(lngValue)) {
-    const location = { lat: latValue, lng: lngValue };
-
-    marker = new google.maps.Marker({
-      position: location,
-      map: map,
-      draggable: true
-    });
-
-    map.setCenter(location);
-
-    // ドラッグ終了時の処理
-    google.maps.event.addListener(marker, 'dragend', function(ev){
-      document.getElementById('lat').value = ev.latLng.lat();
-      document.getElementById('lng').value = ev.latLng.lng();
-    });
-
-    // 検索でも marker を上書きできるようにする
-    markerPlaced = true;
-  }
-}
-</script>
-  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCNxyNl2tdU8eHtUKwc8_rkJmvcEatHphA&callback=initMap" async defer></script>
-
-<% end %>
-
-
-<%= link_to "EDIT", edit_tweet_path(@tweet.id) %>
-
-<h2>Liked by</h2>
-<% @tweet.liked_users.each do |user| %>
-  <li><%= user.email %></li>
-<% end %>
-
-<div class="comment-wrapper">
-  <p>コメント</p>
-  <% @comments.each do |c| %>
-    <div>
-      <%= c.user.email unless c.user.blank? %>
-      <br>
-      <%= c.content %>
+<div class="le">
+  <div class="l">
+    <div class="d">
+      <div class="titl">
+        <p><%= @tweet.title %></p>
+      </div>
+      <div class="bo">
+        <p><%= @tweet.body %></p>
+      </div>
+        <% if @tweet.image.attached? %>
+            <%= image_tag @tweet.image, width: "30%"%>
+        <% end %>
     </div>
-      <br>
-  <% end %>
 
-  <% if user_signed_in? %>
-    <%= form_with(model: [@tweet, @comment], local: true) do |f| %>
-      <%= f.text_area :content %>
-      <%= button_tag type: "submit" do %>
-        <i class="far fa-comments"></i> コメントする
+      <%= form_for @tweet do |f| %>
+        <%= f.hidden_field :lat, id: :lat %>
+        <%= f.hidden_field :lng, id: :lng %>
+
+        <div class="map">
+          <div class="h2">
+            <h3>Map of Visited Places</h3>
+          </div>
+          <div id='map'></div>
+
+          <style>
+          #map {
+            height: 300px;
+            width: 450px;
+          }
+          </style>
+
+        <script>
+          function initMap(){
+          geocoder = new google.maps.Geocoder();
+
+          map = new google.maps.Map(document.getElementById('map'), {
+            center:  {lat: 35.6803997, lng:139.7690174}, // デフォルトは東京
+            zoom: 15,
+          });
+
+          // 既に緯度経度が入力されていたらピンを立てる
+          const latValue = parseFloat(document.getElementById('lat').value);
+          const lngValue = parseFloat(document.getElementById('lng').value);
+
+          if (!isNaN(latValue) && !isNaN(lngValue)) {
+            const location = { lat: latValue, lng: lngValue };
+
+            marker = new google.maps.Marker({
+              position: location,
+              map: map,
+              draggable: true
+            });
+
+            map.setCenter(location);
+
+            // ドラッグ終了時の処理
+            google.maps.event.addListener(marker, 'dragend', function(ev){
+              document.getElementById('lat').value = ev.latLng.lat();
+              document.getElementById('lng').value = ev.latLng.lng();
+            });
+
+            // 検索でも marker を上書きできるようにする
+            markerPlaced = true;
+          }
+        }
+        </script>
+        <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCNxyNl2tdU8eHtUKwc8_rkJmvcEatHphA&callback=initMap" async defer></script>
+      </div>
+
       <% end %>
-    <% end %>
-  <% end %>
-</div>
+      <div class="i">
+        <% if user_signed_in? %>
+          <% if current_user.already_liked?(@tweet) %>
+              <%= link_to tweet_like_path(id: @tweet.id, tweet_id: @tweet.id), data: { turbo_method: :delete } do %>
+                  <i class="fas fa-heart"></i><%= @tweet.likes.count %>
+              <% end %>
+          <% else %>
+              <%= link_to tweet_likes_path(id: @tweet.id, tweet_id: @tweet.id), data: { turbo_method: :post }  do %>
+                  <i class="far fa-heart"></i><%= @tweet.likes.count %>
+              <% end %>
+          <% end %>
+        <% else %>
+          <i class="far fa-heart"></i><%= @tweet.likes.count %>
+          <% end %>
+      </div>
 
-<%= link_to "HOME", tweets_path %>
+      <ul class="like">
+        <% @tweet.liked_users.each do |user| %>
+          <li><%= user.email %></li>
+        <% end %>
+      </ul>
+    </div>
+  </div>
+
+<div class="comment-w">
+  <div class="comment-wrapper">
+    <div class="comment">
+      <p>コメント</p>
+      <% @comments.each do |c| %>
+        <div class="comment-card">
+          <div class="comment-user"><%= c.user.email unless c.user.blank? %></div><br>
+          <div class="comment-content"><%= c.content %></div>
+        </div>
+          <br>
+      <% end %>
+    </div>
+
+    <% if user_signed_in? %>
+      <div class="comment-form">
+        <%= form_with(model: [@tweet, @comment], local: true) do |f| %>
+          <%= f.text_area :content, placeholder: "コメントを入力...", class: "comment-textarea" %>
+          <%= button_tag type: "submit", class: "comment-submit" do %>
+            <i class="far fa-comments"></i> コメントする
+          <% end %>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</div>

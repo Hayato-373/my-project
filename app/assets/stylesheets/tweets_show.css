@@ -1,0 +1,136 @@
+.l {
+    background-color: #f5e98e;
+    border: 1px solid #fefcc6;
+    border-radius: 25px;
+    padding-bottom: 25px;
+    margin-bottom: 25px;
+    margin-top: 20px;
+    max-width: 90%;
+    width: 70%;
+    text-align: center;
+    position: relative;
+}
+
+.le {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+.titl {
+    padding-top: 15px;
+    font-size: 2.5em;
+    padding-bottom: 10px;
+}
+
+.bo {
+    font-size: 1.5em;
+    padding-bottom: 15px;
+}
+
+.h2 {
+    padding-bottom: 10px;
+    margin-left: -250px;
+}
+
+.i {
+    padding-top: 15px;
+    margin-left: -400px;
+    display: flex;
+    margin-top: 8px;
+    justify-content: space-around;
+}
+
+.i a {
+    margin-top: -25px;
+    margin-bottom: 10px;
+    color: #1d2345;        /* 通常時 */
+    text-decoration: none; /* 下線消したい場合 */
+}
+
+.i a:hover {
+    color: #1d2345;         /* ホバー時 */
+    text-decoration: underline;
+}
+
+.like {
+    margin-left: -250px;
+    list-style: none;
+}
+
+.likes li {
+    padding-bottom: 5px;
+}
+
+.comment-w {
+    margin: auto;
+    padding: 15px;
+    background: #f5e98e;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    width: 70%;
+    text-align: center;
+}
+
+/* コメント全体 */
+.comment-wrapper {
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+.comment-title {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+/* コメント1件 */
+.comment-card {
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 6px;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+.comment-user {
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 5px;
+}
+.comment-content {
+  color: #555;
+  font-size: 14px;
+  white-space: pre-wrap;
+}
+
+/* コメントフォーム */
+.comment-form {
+  margin-top: 15px;
+}
+.comment-textarea {
+  width: 80%;
+  min-height: 60px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  padding: 8px;
+  font-size: 14px;
+  resize: vertical;
+}
+.comment-submit {
+  margin-top: 8px;
+  background: #1d2345;
+  color: white;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.comment-submit:hover {
+  background: #fff;
+  color: #1d2345; 
+  text-decoration: underline;
+  font-weight: 1000;
+}

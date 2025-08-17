@@ -1,74 +1,128 @@
+<%= stylesheet_link_tag 'tweets_edit', :media => "all" %>
+
+<h1>EDIT</h1>
+
 <%= form_for @tweet do |f| %>
-  <div class="field">
-    <%= f.label :title %>
-    <%= f.text_field :title, :size => "50" %>
+
+<div class="me">
+    <div class="m">
+      <div class="fi">
+        <%= f.label :title %><br>
+        <%= f.text_area :title, :size => "50" %>
+      </div>
+
+      <div class="fie">
+        <%= f.label :body %><br>
+        <%= f.text_area :body, :size => "50" %>
+      </div>
+
+      <div class="field">
+        <%= f.label :image %><br>
+        <%= f.file_field :image %>
+      </div>
+
+      <div class="actions">
+        <%= f.hidden_field :lat, id: :lat %>
+        <%= f.hidden_field :lng, id: :lng %>
+      </div>
+      
+      <div class="googlemap">
+        <h2>Map</h2>
+
+        <div class="su">
+          <input id="address" type="textbox" placeholder="検索">
+          <input type="button" value="検索" onclick="codeAddress()">
+        </div>
+
+        <p>マーカーをドラック＆ドロップで位置の調整ができます。<p>
+        <div id='map'></div>
+
+        <style>
+        #map {
+          height: 400px;
+          width: 400px;
+        }
+        </style>
+
+        <script>
+        function initMap(){
+          geocoder = new google.maps.Geocoder();
+
+          map = new google.maps.Map(document.getElementById('map'), {
+            center:  {lat: 35.6803997, lng:139.7690174}, // デフォルトは東京
+            zoom: 15,
+          });
+
+          // 既に緯度経度が入力されていたらピンを立てる
+          const latValue = parseFloat(document.getElementById('lat').value);
+          const lngValue = parseFloat(document.getElementById('lng').value);
+
+          if (!isNaN(latValue) && !isNaN(lngValue)) {
+            const location = { lat: latValue, lng: lngValue };
+
+            marker = new google.maps.Marker({
+              position: location,
+              map: map,
+              draggable: true
+            });
+
+            map.setCenter(location);
+
+            // ドラッグ終了時の処理
+            google.maps.event.addListener(marker, 'dragend', function(ev){
+              document.getElementById('lat').value = ev.latLng.lat();
+              document.getElementById('lng').value = ev.latLng.lng();
+            });
+
+            // 検索でも marker を上書きできるようにする
+            markerPlaced = true;
+          }
+        }
+
+        function codeAddress(){
+            let inputAddress = document.getElementById('address').value;
+            geocoder.geocode({ 'address': inputAddress}, function(results, status) {
+              if (status == 'OK') {
+                // ★追加: 既存マーカー削除
+                if (markerPlaced && marker) {
+                  marker.setMap(null);
+                }
+
+                // ★追加: 新しい位置にマーカー設置
+                map.setCenter(results[0].geometry.location);
+                marker = new google.maps.Marker({
+                  map: map,
+                  position: results[0].geometry.location,
+                  draggable: true
+                });
+
+                // ★追加: hidden_fieldに位置を反映
+                document.getElementById('lat').value = results[0].geometry.location.lat();
+                document.getElementById('lng').value = results[0].geometry.location.lng();
+
+                // ★追加: ドラッグ終了時にも反映
+                google.maps.event.addListener(marker, 'dragend', function(ev){
+                  document.getElementById('lat').value = ev.latLng.lat();
+                  document.getElementById('lng').value = ev.latLng.lng();
+                });
+
+                markerPlaced = true;
+              } else {
+                alert('該当する結果がありませんでした: ' + status);
+              }
+            });
+          }
+
+        </script>
+        <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCNxyNl2tdU8eHtUKwc8_rkJmvcEatHphA&callback=initMap" async defer></script>
+      </div>
+    </div>
   </div>
 
-  <div class="field">
-    <%= f.label :body %>
-    <%= f.text_field :body, :size => "50" %>
-  </div>
-
-  <div class="field">
-    <%= f.label :image %>
-    <%= f.file_field :image %>
-  </div>
-
-  <div class="actions">
-    <%= f.hidden_field :lat, id: :lat %>
-    <%= f.hidden_field :lng, id: :lng %>
-  </div>
+  <%= f.submit "EDIT", class: "edit", onclick: "return confirm('本当に編集してよろしいですか？')" %>
   
-  <h2>Map</h2>
-
-  <p>マーカーをドラック＆ドロップで位置の調整ができます。<p>
-  <div id='map'></div>
-
-  <style>
-  #map {
-    height: 600px;
-    width: 600px;
-  }
-  </style>
-
-  <script>
-  function initMap(){
-  geocoder = new google.maps.Geocoder();
-
-  map = new google.maps.Map(document.getElementById('map'), {
-    center:  {lat: 35.6803997, lng:139.7690174}, // デフォルトは東京
-    zoom: 15,
-  });
-
-  // 既に緯度経度が入力されていたらピンを立てる
-  const latValue = parseFloat(document.getElementById('lat').value);
-  const lngValue = parseFloat(document.getElementById('lng').value);
-
-  if (!isNaN(latValue) && !isNaN(lngValue)) {
-    const location = { lat: latValue, lng: lngValue };
-
-    marker = new google.maps.Marker({
-      position: location,
-      map: map,
-      draggable: true
-    });
-
-    map.setCenter(location);
-
-    // ドラッグ終了時の処理
-    google.maps.event.addListener(marker, 'dragend', function(ev){
-      document.getElementById('lat').value = ev.latLng.lat();
-      document.getElementById('lng').value = ev.latLng.lng();
-    });
-
-    // 検索でも marker を上書きできるようにする
-    markerPlaced = true;
-  }
-}
-  </script>
-  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCNxyNl2tdU8eHtUKwc8_rkJmvcEatHphA&callback=initMap" async defer></script>
-
-  <%= f.submit "編集する" %>
 <% end %>
 
-<%= link_to "HOME", tweets_path %>
+<div class="return">
+  <%= link_to "HOME", tweets_path %>
+</div>

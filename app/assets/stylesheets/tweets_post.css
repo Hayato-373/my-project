@@ -1,0 +1,19 @@
+.t {
+  color: #1d2345;
+  text-align: center;
+  padding: 20px;
+  font-size: 20px;
+  background-color: #f5e98e;
+  border-radius: 30px;
+  margin: 20px auto; /* 上下20pxの余白＋左右自動で中央寄せ */
+  display: table;    /* inline-blockの代わりにtableにするとOK */
+}
+
+.p {
+  color: #1d2345;
+  padding: 20px;
+  font-size: 20px;
+  border-radius: 30px;
+  margin: 20px auto; /* 上下20pxの余白＋左右自動で中央寄せ */
+  display: table;    /* inline-blockの代わりにtableにするとOK */
+}

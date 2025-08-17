@@ -2,7 +2,9 @@
 <div class= "a">
 
   <div class = "fixed">
-    <%= link_to "NEW", new_tweet_path %>
+    <%= link_to new_tweet_path do %>
+  <i class="fas fa-location-dot"></i> NEW
+<% end %>
   </div>
 
   <div class="log">
@@ -48,8 +50,13 @@
         <% else %>
           <i class="far fa-heart"></i><%= t.likes.count %>
         <% end %>
-          <%= link_to "Detail", tweet_path(t.id) %>
-          <%= link_to "Edit", edit_tweet_path(t.id) %>
+          <%= link_to tweet_path(t.id) do %>
+            Detail <i class="fas fa-caret-down"></i>
+          <% end %>
+          <%= link_to edit_tweet_path(t.id) do %>
+            Edit <i class="fas fa-pen-nib"></i>
+          <% end %>
+
         </div>
         <% if user_signed_in? && current_user == t.user %>
           <div class="g">

@@ -1,4 +1,13 @@
-<h1>MAP</h1>
+<%= stylesheet_link_tag 'tweets_post', :media => "all" %>
+
+<div class="t">
+  <h1>Map of all visited places</h1>
+</div>
+
+<div class="p">
+  <h5>※ピンをクリックすると詳細が見れます</h5>
+</div>
+
 <div id='map'></div>
 
 <style>
@@ -57,4 +66,6 @@
 
 <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCNxyNl2tdU8eHtUKwc8_rkJmvcEatHphA&callback=initMap" async defer></script>
 
-<%= link_to "HOME", tweets_path %>
+<div class="log">
+  <%= link_to "HOME", tweets_path %>
+</div>

@@ -1,3 +1,65 @@
+
+#animation {
+  height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #f5e98e);
+  text-align: center;
+  padding: 0 20px;
+}
+
+#animation p {
+  font-size: 5em;
+  color: #1d2345;
+  font-weight: bold;
+  margin: 0;
+  opacity: 0;
+  animation: appear 2s ease-out forwards, pulse 2.5s ease-in-out infinite;
+}
+
+#animation i {
+  margin-right: 12px;
+  font-size: 1.2em;
+  color: #1d2345;
+  animation: pop 2s ease-in-out 1;
+}
+
+@keyframes pop {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+
+#animation h5 {
+  font-size: 1.2em;
+  color: #1d2345;
+  max-width: 800px;
+  margin-top: 20px;
+  opacity: 0;
+  animation: appearText 2s ease-out forwards;
+}
+
+/* journey 出現 */
+@keyframes appear {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* h5 説明文 出現 */
+@keyframes appearText {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+
+
+
+
+
+
 .sign {
     position: fixed;
     bottom: 120px;

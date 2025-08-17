@@ -42,12 +42,14 @@ header a:hover {
 header h1 {
   color: #1d2345;
   margin-left: 20px;
+  margin-bottom: 10px;
 }
 .header-list {
   display: flex;
   align-items: center;
 }
 header ul {
+  margin-top: 5px;
   display: flex;
 }
 header li {

@@ -1,0 +1,57 @@
+h1 {
+    text-align: center;
+    font-size: 300%;
+    padding-top: 15px;
+    margin-bottom: -10px;
+}
+
+.m {
+    background-color: #f5e98e;
+    border: 1px solid #fefcc6;
+    border-radius: 25px;
+    padding-bottom: 25px;
+    margin-bottom: 55px;
+    margin-top: 20px;
+    max-width: 90%;
+    width: 70%;
+    text-align: center;
+    position: relative;
+}
+
+.me {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+.edit {
+    position: fixed;
+    bottom: 120px;
+    right: 20px;
+    background-color: #1d2345;      /* さわやかなグリーン */
+    color: white;                   /* 文字は白 */
+    border: none;                   /* ボーダーなし */
+    padding: 24px 28px;             /* ボタン内の余白 */
+    font-size: 16px;                /* 文字サイズ */
+    border-radius: 30px;             /* 角丸 */
+    cursor: pointer;                /* ホバー時に指アイコン */
+    transition: background-color 0.3s ease; /* なめらかな色変化 */
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);  /* ほんのり影 */
+    font-weight: 600;
+    user-select: none;              /* テキスト選択防止 */
+}
+
+.edit:hover {
+  background-color: #fff;      /* ホバーで少し濃い緑に */
+  color: #1d2345; 
+  text-decoration: underline;
+}
+
+.googlemap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding-bottom: 20px;
+}
