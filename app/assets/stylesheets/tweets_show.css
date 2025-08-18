@@ -103,6 +103,7 @@
   color: #555;
   font-size: 14px;
   white-space: pre-wrap;
+  padding-bottom: 10px;
 }
 
 /* コメントフォーム */
@@ -133,4 +134,20 @@
   color: #1d2345; 
   text-decoration: underline;
   font-weight: 1000;
+}
+
+
+.de {
+  background: #1d2345;
+  color: white;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.de:hover {
+  background: #fff;
+  color: #1d2345; 
+  text-decoration: underline;
 }

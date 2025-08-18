@@ -111,6 +111,9 @@
           <div class="comment-user"><%= c.user.email unless c.user.blank? %></div><br>
           <div class="comment-content"><%= c.content %></div>
         </div>
+        <% if user_signed_in? && c.user == current_user %>
+          <%= button_to "delete", tweet_comment_path(@tweet, c), method: :delete, data: { confirm: "本当に削除しますか？" }, class: "de" %>
+          <% end %>
           <br>
       <% end %>
     </div>

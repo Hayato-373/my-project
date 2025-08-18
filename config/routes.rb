@@ -5,7 +5,7 @@ Rails.application.routes.draw do
   get 'tweets/:id/edit' => 'tweets#edit', as:'edit_tweet'
   resources :tweets do
     resources :likes, only: [:create, :destroy]
-    resources :comments, only: [:create]
+    resources :comments, only: [:create, :destroy]
   end
   root 'top#index'
 end

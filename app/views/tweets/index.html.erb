@@ -60,7 +60,7 @@
         </div>
         <% if user_signed_in? && current_user == t.user %>
           <div class="g">
-              <%= link_to "Delete", tweet_path(t.id), data: { turbo_method: :delete } %>
+              <%= link_to "Delete", tweet_path(t.id), data: { turbo_method: :delete }, onclick: "return confirm('本当に削除してよろしいですか？')" %>
           </div>
         <% end %>
       </div>
