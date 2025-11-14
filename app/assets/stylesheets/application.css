@@ -55,6 +55,7 @@ header ul {
 header li {
   list-style: none;
   margin-right: 40px;
+  font-size: x-large;
 }
 main {
   flex: 1;

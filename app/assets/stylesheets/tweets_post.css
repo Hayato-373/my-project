@@ -1,19 +1,33 @@
 .t {
-  color: #1d2345;
+  color: #fff;
+  font-size: 24px;
+  font-weight: bold;
+  background: linear-gradient(135deg, #1d2345, #3a4567);
+  border-radius: 20px;
+  margin: 30px auto;
+  padding: 20px 40px;
+  width: fit-content;
+  height: 100px;
+  display: flex;
+  align-items: center;       /* ← 縦方向の中央寄せ */
+  justify-content: center;   /* ← 横方向の中央寄せ */
   text-align: center;
-  padding: 20px;
-  font-size: 20px;
-  background-color: #f5e98e;
-  border-radius: 30px;
-  margin: 20px auto; /* 上下20pxの余白＋左右自動で中央寄せ */
-  display: table;    /* inline-blockの代わりにtableにするとOK */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  letter-spacing: 1px;
 }
 
 .p {
   color: #1d2345;
-  padding: 20px;
-  font-size: 20px;
-  border-radius: 30px;
-  margin: 20px auto; /* 上下20pxの余白＋左右自動で中央寄せ */
-  display: table;    /* inline-blockの代わりにtableにするとOK */
+  background-color: #f8f8f8;
+  padding: 16px 32px;
+  font-size: 18px;
+  border-radius: 10px;
+  margin: 20px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  width: fit-content;
+  height: auto;
 }
